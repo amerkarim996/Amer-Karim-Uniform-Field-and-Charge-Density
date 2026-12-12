@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · المجال المنتظم وكثافة الشحنة</title>
+<meta name="description" content="المجال المنتظم بين صفيحتين: شدة المجال من كثافة الشحنة، وفرق الجهد على المسافة، والقوة والشغل على شحنة بين الصفيحتين.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#4b3d57; --dim:#8d7f99; --pink:#c2648f; --lilac:#9b7ad0; --line:rgba(196,160,205,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #fbe0ee 0%, rgba(251,224,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #e6dcfb 0%, rgba(230,220,251,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #e3f0fd 0%, rgba(227,240,253,0) 65%),
+      linear-gradient(180deg, #fffafd 0%, #f8f3fe 52%, #f4f8ff 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:860px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--pink); }
+  .sub { margin:0 auto; max-width:660px; color:var(--dim); font-size:14.5px; }
+  main { max-width:860px; margin:0 auto; padding:8px 20px 40px; }
+  .card, .pick {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(150,116,176,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .pick { display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; margin-bottom:6px; }
+  .pick strong { font-weight:600; font-size:15px; }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number] {
+    font-family:"Cascadia Mono", Consolas, "Courier New", monospace; font-size:15px; color:var(--ink);
+    background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:14px;
+    padding:9px 12px; width:112px; direction:ltr; text-align:left;
+  }
+  input[type=number]:focus { outline:2px solid rgba(194,100,143,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:7px; font-size:14px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:660px) { .out.two { grid-template-columns:1fr 1fr; } .out.three { grid-template-columns:1fr 1fr 1fr; } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:17px; color:#5d4b6b; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--pink); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#6f8f76; }
+  footer { max-width:860px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card, .pick { padding:16px; border-radius:18px; } input[type=number] { width:94px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· المجال المنتظم وكثافة الشحنة</span></h1>
+  <p class="sub">بين صفيحتين مشحونتين المجال منتظم: بيتحدد من كثافة الشحنة على السطح، وفرق الجهد بيطلع من المجال في المسافة، والقوة على أي شحنة بينهم ثابتة.</p>
+</header>
+
+<main>
+  <section class="pick">
+    <strong>الصفيحتان</strong>
+    <span class="field"><label for="sigma">كثافة الشحنة (µC/m²)</label><input type="number" id="sigma" value="1" step="0.5"></span>
+    <span class="field"><label for="er">السماحية النسبية</label><input type="number" id="er" value="1" step="0.5"></span>
+    <span class="field"><label for="gap">المسافة (mm)</label><input type="number" id="gap" value="5" step="1"></span>
+  </section>
+
+  <section class="card">
+    <h2>١. شدة المجال</h2>
+    <p class="hint"><span class="ltr">E = σ/(ε₀ ε_r)</span>: العازل بيقلل المجال بنسبة سماحيته.</p>
+    <div class="out three">
+      <div class="cell"><div class="k">المجال (kV/m)</div><div class="v" id="fieldOut">-</div></div>
+      <div class="cell"><div class="k">المجال (V/m)</div><div class="v" id="fieldVmOut">-</div></div>
+      <div class="cell"><div class="k">كثافة الشحنة (C/m²)</div><div class="v" id="sigmaOut">-</div></div>
+    </div>
+    <div class="msg" id="note1"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. فرق الجهد</h2>
+    <p class="hint"><span class="ltr">V = E d</span>: نفس المجال على مسافة أكبر يعني جهد أعلى.</p>
+    <div class="out two">
+      <div class="cell"><div class="k">فرق الجهد (V)</div><div class="v" id="voltOut">-</div></div>
+      <div class="cell"><div class="k">المجال المحسوب من الجهد (kV/m)</div><div class="v" id="backOut">-</div></div>
+    </div>
+    <div class="msg" id="note2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. القوة والشغل على شحنة</h2>
+    <p class="hint"><span class="ltr">F = qE</span>، والعجلة من كتلة الإلكترون، والشغل <span class="ltr">W = qV</span>.</p>
+    <div class="row">
+      <span class="field"><label for="q">الشحنة (بوحدة e)</label><input type="number" id="q" value="1" step="1"></span>
+    </div>
+    <div class="out three">
+      <div class="cell"><div class="k">القوة (N)</div><div class="v" id="forceOut">-</div></div>
+      <div class="cell"><div class="k">العجلة (m/s²)</div><div class="v" id="accOut">-</div></div>
+      <div class="cell"><div class="k">الشغل (eV)</div><div class="v" id="workOut">-</div></div>
+    </div>
+    <div class="msg" id="note3"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function iso(t) { return '\u2066' + t + '\u2069'; }
+  function fmt(v) {
+    if (Object.is(v, -0)) v = 0;
+    if (Math.abs(v) < 1e-9) return '0';
+    if (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) return v.toExponential(3);
+    return String(Number(v.toPrecision(5)));
+  }
+  function bad(ids, msgId, err) {
+    ids.forEach(function (id) { $(id).textContent = '-'; });
+    var n = $(msgId); n.textContent = err.message; n.className = 'msg bad';
+  }
+  function good(msgId, text) { var n = $(msgId); n.textContent = text; n.className = 'msg good'; }
+
+  var lastField = 0;
+
+  function runField() {
+    try {
+      var r = Field.fromChargeDensity(Number($('sigma').value), Number($('er').value));
+      lastField = r.fieldVm;
+      $('fieldOut').innerHTML = '<b>' + fmt(r.fieldKvPerM) + '</b>';
+      $('fieldVmOut').textContent = fmt(r.fieldVm);
+      $('sigmaOut').textContent = fmt(r.sigma);
+      good('note1', 'كثافة شحنة ' + iso(fmt(Number($('sigma').value)) + ' µC/m²') + ' بتعمل مجال ' + iso(fmt(r.fieldKvPerM) + ' kV/m') + ' في وسط سماحيته النسبية ' + iso(fmt(r.er)) + '.');
+    } catch (e) { bad(['fieldOut', 'fieldVmOut', 'sigmaOut'], 'note1', e); }
+  }
+
+  function runVoltage() {
+    try {
+      var v = Field.voltage(lastField, Number($('gap').value));
+      var back = Field.fieldFromVoltage(v.voltageV, Number($('gap').value));
+      $('voltOut').innerHTML = '<b>' + fmt(v.voltageV) + '</b>';
+      $('backOut').textContent = fmt(back.fieldKvPerM);
+      good('note2', 'على مسافة ' + iso(fmt(Number($('gap').value)) + ' mm') + ' فرق الجهد ' + iso(fmt(v.voltageV) + ' V') + '، والرجوع من الجهد بيدي نفس المجال ' + iso(fmt(back.fieldKvPerM) + ' kV/m') + '.');
+    } catch (e) { bad(['voltOut', 'backOut'], 'note2', e); }
+  }
+
+  function runForce() {
+    try {
+      var r = Field.forceOnCharge(Number($('q').value), lastField, Number($('gap').value));
+      $('forceOut').innerHTML = '<b>' + fmt(r.forceN) + '</b>';
+      $('accOut').textContent = fmt(r.acceleration);
+      $('workOut').textContent = fmt(r.workEv);
+      good('note3', 'شحنة ' + iso(fmt(Number($('q').value)) + ' e') + ' بتشعر بقوة ' + iso(fmt(r.forceN) + ' N') + '، وعجلتها ' + iso(fmt(r.acceleration) + ' m/s²') + '، والشغل على المسافة ' + iso(fmt(r.workEv) + ' eV') + '.');
+    } catch (e) { bad(['forceOut', 'accOut', 'workOut'], 'note3', e); }
+  }
+
+  function all() { runField(); runVoltage(); runForce(); }
+  ['sigma', 'er', 'gap', 'q'].forEach(function (id) { $(id).addEventListener('input', all); });
+  all();
+})();
+</script>
+</body>
+</html>
