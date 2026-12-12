@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-uniform-field-and-charge-density",
+  "version": "1.0.0",
+  "description": "The uniform field in Arabic: field strength from surface charge density, the voltage across the plates, and the force and work on a charge between them",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["physics", "electric field", "charge density", "parallel plates", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
